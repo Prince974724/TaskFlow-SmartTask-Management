@@ -1,0 +1,731 @@
+  .panel{
+            background:var(--surface);
+            border:1px solid var(--line);
+            border-radius:15px;
+            box-shadow:var(--shadow);
+            overflow:hidden
+        }
+        .completion-panel{
+            padding:16px 18px
+        }
+        .completion-panel h2{
+            font:800 17px Manrope;
+            margin:0 0 14px
+        }.completion-content{
+            display:flex;
+            align-items:center;
+            gap:14px
+        }
+        .completion-content p{
+            font-size:13px;
+            line-height:1.6;
+            color:var(--muted)
+        }
+        .completion-content p b{
+            color:var(--text)
+        }
+        .donut{
+            width:112px;
+            height:112px;
+            flex:none;
+            border-radius:50%;
+            background:conic-gradient(#11a975 0%,#e5e4f5 0);
+            display:grid;
+            place-items:center;
+            position:relative
+        }
+        .donut:before{
+            content:"";
+            position:absolute;
+            inset:12px;
+            border-radius:50%;
+            background:var(--surface)
+        }
+        .donut>div{
+            z-index:1
+        }
+        .donut strong{
+            font:800 29px Manrope
+        }
+        .completion-panel>small{
+            display:block;
+            margin-top:9px
+        }
+        .dashboard-middle{
+            display:grid;
+            grid-template-columns:.9fr 1.3fr;
+            gap:17px;
+            margin-bottom:18px
+        }
+        .panel-title{
+            height:51px;
+            padding:0 18px;
+            background:linear-gradient(100deg,#5d2bdb,#4c20c9);
+            color:#fff;
+            display:flex;
+            align-items:center;
+            font:800 17px Manrope
+        }
+        .title-link{
+            margin-left:auto;
+            border:0;
+            background:none;
+            color:#fff;
+            font-size:12px;
+            font-weight:700
+        }
+        .add-panel form{
+            padding:13px 15px 9px;
+            display:grid;gap:9px
+        }
+        .add-panel input,.add-panel textarea,.add-panel select{
+            width:100%;
+            border:1px solid #c9c5e8;
+            border-radius:10px;
+            background:var(--surface);
+            padding:11px 13px;
+            color:var(--text);
+            outline:none;
+            font-size:13px
+        }
+        .add-panel textarea{
+            resize:vertical;
+            min-height:67px
+            }
+            .quick-fields{
+                display:grid;
+                grid-template-columns:1fr 1fr;
+                gap:9px
+            }
+            .primary-btn{
+                border:0;
+                border-radius:9px;
+                background:linear-gradient(100deg,#6550f5,#5d24e8);
+                color:white;
+                padding:12px 16px;
+                font-size:13px;
+                font-weight:800;
+                box-shadow:0 5px 12px #6337dc30
+            
+            }.primary-btn:hover{
+                filter:brightness(1.07);
+                transform:translateY(-1px)
+            }
+            .recent-list{
+                padding:5px 14px
+                }
+                .recent-item{
+                    display:grid;
+                    grid-template-columns:22px minmax(100px,1fr) auto auto 28px 28px;
+                    align-items:center;
+                    gap:9px;
+                    padding:9px 4px;
+                    border-bottom:1px solid #eeeef8;
+                    font-size:12px
+                }
+                .recent-item:last-child{
+                    border-bottom:0
+                }
+                .recent-item .task-title{
+                    font-size:12px;
+                    font-weight:600
+                }
+                .recent-item .task-sub{
+                    display:none
+                }
+                .recent-item .priority,.priority{
+                    font-size:10px;
+                    font-weight:800;
+                    padding:5px 9px;
+                    border-radius:20px;
+                    white-space:nowrap
+                }
+                .priority.High{
+                    background:#ffe0e7;
+                    color:#dc3655
+                }
+                .priority.Medium{
+                    background:#ffedc9;
+                    color:#b96b00
+                }
+                .priority.Low{
+                    background:#ddf8df;
+                    color:#168b38
+                }
+                .recent-check{
+                    accent-color:#1878f3;
+                    width:17px;
+                    height:17px
+                }
+                .recent-item .status{
+                    display:none
+                }
+                .recent-item .task-date{
+                    font-size:10px;
+                    color:var(--muted);
+                    white-space:nowrap
+                }
+                .action-btn{
+                    border:0;
+                    background:#e2edff;
+                    color:#0867df;
+                    border-radius:8px;
+                    width:29px;
+                    height:29px;
+                    font-size:15px
+                }
+                .action-btn.delete{
+                    background:#ffe1e5;
+                    color:#e32246
+                }
+                .dashboard-bottom{
+                    display:grid;
+                    grid-template-columns:1.25fr .8fr;
+                    gap:17px
+                }
+                .kanban-preview .kanban-board{
+                    padding:10px 13px 13px
+                }
+                .kanban-preview .kanban-column{
+
+                    min-height:300px;
+                    overflow:hidden
+                }
+                .kanban-preview .kanban-cards{
+                    max-height:215px;
+                    overflow:hidden
+                }
+                .kanban-preview .kanban-card{
+                    min-height:92px;
+                    max-height:92px;
+                    overflow:hidden
+                }
+                .kanban-preview .kanban-card h4{
+                    white-space:nowrap;
+                    overflow:hidden;
+                    text-overflow:ellipsis
+                }
+                .kanban-view-more{
+                    width:100%;
+                    border:0;
+                    border-radius:7px;
+                    background:#f0ecff;
+                    color:#6031d6;
+                    padding:2px;
+                    font-size:12px;
+                    font-weight:500
+                }
+                .kanban-board{
+                    display:grid;
+                    grid-template-columns:repeat(3,1fr);
+                    gap:9px;
+                    align-items:start
+                }
+                .kanban-column{
+                    background:#fbfbff;
+                    border:1px solid #e6e5f4;
+                    border-radius:11px;
+                    padding:0 8px 9px;
+                    min-height:300px
+                }
+                .column-title{
+                    margin:0 -8px 8px;
+                    padding:11px 12px;
+                    border-radius:10px 10px 0 0;
+                    font-weight:800;
+                    font-size:13px;
+                    display:flex;
+                    justify-content:space-between
+                }
+                .column-title b{
+                    font-size:11px
+                }
+                .todo-title{
+                    background:#dceaff;
+                    color:#1748a7
+                }
+                .doing-title{
+                    background:#ffedcf;
+                    color:#a44d00
+                }
+                .done-title{
+                    background:#d7f7e8;
+                    color:#087a4c
+                }
+                .kanban-cards{
+                    display:grid;
+                    gap:7px
+                }
+                .kanban-card{
+                    padding:10px;
+                    background:var(--surface);
+                    border:1px solid #e6e5f3;
+                    border-radius:9px;
+                    box-shadow:0 2px 6px #17113d0a
+                }
+                .kanban-card h4{
+                    font-size:11px;
+                    margin:0 0 7px
+                }
+                .kanban-card p{
+                    display:none
+                    }
+                    .kanban-meta{
+                        display:flex;
+                        align-items:center;
+                        justify-content:space-between
+                    }
+                    .kanban-meta small{
+                        font-size:9px;
+                        color:var(--muted)
+                    }
+                    .kanban-controls{
+                        display:flex;
+                        gap:4px;
+                        margin-top:7px
+                    }
+                    .kanban-controls select{
+                        min-width:0;
+                        width:100%;
+                        font-size:9px;
+                        border:1px solid var(--line);
+                        border-radius:5px;
+                        background:var(--surface);
+                        color:var(--text)
+                    }
+                    .kanban-controls .action-btn{
+                        width:23px;
+                        height:23px
+                    }
+                    .column-add{
+                        margin-top:17px;
+                        width:100%;
+                        border:2px solid #cbd8ff;
+                        background:#eff4ff;
+                        color:#2454bd;
+                        border-radius:08px;
+                        padding:09px;
+                        font-size:11px;
+                        font-weight:700;
+                    }
+                    .calendar-preview{
+                        width:100%;
+                        max-width:1000px;
+                        height:380px;
+                        padding-bottom:300px
+                    }
+                    .calendar-preview .calendar-header{
+                        gap:5px;
+                        padding:8px 10px 4px
+                    }
+                    .calendar-preview .calendar-header .icon-btn{
+                        width:27px;
+                        height:27px;
+                        font-size:15px
+                    }
+                    .calendar-preview .calendar-header h2{
+                        font-size:13px
+                    }
+                    .calendar-preview .calendar-header .text-btn{
+                        padding:5px 6px;
+                        font-size:10px
+                    }
+                    .calendar-preview .calendar-grid{
+                        gap:1px;
+                        padding:2px 8px
+                    }
+                    .calendar-preview .calendar-day-name{
+                        padding:3px 0;
+                        font-size:9px
+                    }
+                    .calendar-preview .calendar-cell{
+                        min-height:24px;
+                        padding:4px 1px;
+                        font-size:10px
+                    }
+                    .calendar-header{
+                        display:flex;
+                        align-items:center;
+                        gap:9px
+                    }
+            .calendar-header h2{
+                font:800 15px Manrope;
+                margin:0 auto
+            }
+            .calendar-header .text-btn{
+                padding:6px 8px
+            }
+            .calendar-grid{
+                display:grid;
+                grid-template-columns:repeat(7,1fr);
+                gap:2px;padding:4px 10px
+            }
+            .calendar-day-name{
+                text-align:center;
+                font-size:10px;
+                font-weight:800;
+                color:var(--muted);
+                padding:5px 0
+            }
+            .calendar-cell{
+                min-height:31px;
+                border-radius:7px;
+                text-align:center;
+                padding:6px 2px;
+                font-size:11px;
+                position:relative
+            }
+            .calendar-cell.muted-day{
+                color:#b9b8c9
+            }
+            .calendar-cell.today{
+                background:#6327e7;
+                color:white;
+                font-weight:800
+            }
+            .calendar-cell .calendar-event{
+                display:none
+            }
+            .calendar-cell.has-event:after{
+                content:"";
+                width:4px;
+                height:4px;
+                border-radius:50%;
+                background:#ed7b49;
+                position:absolute;
+                bottom:2px;
+                left:calc(50% - 2px)
+            }
+            .page-heading{
+                display:flex;
+                justify-content:space-between;
+                align-items:center;
+                margin:15px 0 25px
+            }
+            .page-heading h1{
+                font-size:27px
+            }
+            .eyebrow{
+                font-size:10px;
+                letter-spacing:1.5px;
+               
+                font-weight:800;
+                margin:0 0 7px
+            }
+            .toolbar{
+                    display:flex;
+                    gap:10px;margin-bottom:15px;
+                    flex-wrap:wrap
+                }
+                .search-box{
+                    height:40px;
+                    display:flex;
+                    align-items:center;
+                    gap:8px;
+                    padding:0 12px;
+                    background:var(--surface);
+                    border:1px solid var(--line);
+                    border-radius:8px;
+                    flex:1;
+                    max-width:360px;
+                    color:var(--muted);
+                    font-size:20px
+                }
+                .search-box input{
+                    border:0;outline:0;
+                    background:transparent;
+                    color:var(--text);
+                    width:100%;
+                    font-size:12px
+                }
+                .toolbar select{
+                    height:40px;
+                    border:1px solid var(--line);
+                    border-radius:8px;
+                    background:var(--surface);
+                    color:var(--text);
+                    padding:0 12px;
+                    font-size:11px
+                }
+                .task-table{
+                    padding:0
+                }
+                .table-head,.task-row{
+                    display:grid;
+                    grid-template-columns:minmax(180px,2fr) 1fr .8fr 1fr 100px;
+                    gap:12px;
+                    align-items:center;
+                    padding:14px 17px
+                }
+                .table-head{
+                    background:var(--surface2);
+                    font-size:10px;
+                    color:var(--muted);
+                    font-weight:800;
+                    text-transform:uppercase
+                }
+                .task-row{
+                    border-top:1px solid var(--line);
+                    font-size:12px
+                }
+                .task-row .task-title{
+                    display:flex;
+                    align-items:center;
+                    gap:8px;
+                    font-weight:700
+                }
+                .check-task{
+                    accent-color:var(--purple)
+                }
+                .task-date{
+                    font-size:11px;
+                    color:var(--muted)
+                }
+                .status{
+                    font-size:10px;
+                    padding:5px 8px;
+                    border-radius:6px;
+                    font-style:normal;
+                    font-weight:800
+                }
+                .status.todo{
+                    background:#eeecff;
+                    color:#6235d8
+                }
+                .status.doing{
+                    background:#fff0d4;
+                    color:#b87616
+                }
+                .status.done{
+                    background:#def8e9;
+                    color:#138052
+                }
+                .actions{
+                    display:flex;
+                    gap:5px
+                }
+                .empty-state{
+                    text-align:center;
+                    padding:25px;
+                    color:var(--muted);
+                    font-size:12px
+                }
+                .full-board{
+                    gap:15px
+                }
+                .full-board .kanban-column{
+                    padding:0 12px 12px;
+                    min-height:300px
+                }
+                .full-board .column-title{
+                    margin:0 -12px 12px;
+                    padding:15px
+                }
+                .full-board .kanban-card p{
+                    display:block;
+                    font-size:11px;
+                    color:var(--muted);
+                    line-height:1.5;
+                    max-height:49px;
+                    overflow:hidden;
+                    display:-webkit-box;
+                    webkit-line-clamp:3;
+                    webkit-box-orient:vertical;
+                }
+                .full-board .kanban-controls select{
+                    height:27px
+                }
+                .calendar-panel{
+                    padding:20px
+                }
+                .calendar-panel .calendar-cell{
+                    min-height:75px;
+                    border:1px solid var(--line);
+                    text-align:left;
+                    padding:8px
+                }
+                .calendar-panel .calendar-cell .calendar-event{
+                    display:block;
+                    overflow:hidden;
+                    text-overflow:ellipsis;
+                    white-space:nowrap;
+                    background:#eeeaff;
+                    color:#6031d6;
+                    border-radius:4px;
+                    padding:3px;
+                    margin-top:4px;
+                    font-size:8px
+                }
+                .calendar-agenda{
+                    margin-top:15px;
+                    padding:18px
+                }
+                .calendar-agenda h2{
+                    font:800 15px Manrope}
+                .agenda-item{
+                    padding:11px 0;
+                    border-top:1px solid var(--line);
+                    display:flex;
+                    justify-content:space-between;
+                    font-size:12px
+                }
+                .agenda-item small{
+                    color:var(--muted)
+                }
+                .settings-layout{
+                    display:grid;
+                    grid-template-columns:1fr 1fr;
+                    gap:15px;
+                    max-width:850px
+                }
+                .settings-panel{
+                    padding:20px
+                }
+                .settings-panel h2{
+                    font:800 16px Manrope;
+                    margin:0 0 7px
+                }
+                .settings-panel form{
+                    display:grid;
+                    gap:13px;
+                    margin-top:20px
+                }
+                .field-label{
+                    display:grid;gap:7px;
+                    color:var(--muted);
+                    font-size:11px;
+                    font-weight:700
+                }
+                .field-label input,.field-label select,.field-label textarea{
+                    width:100%;
+                    border:1px solid var(--line);
+                    background:var(--surface);
+                    color:var(--text);
+                    border-radius:8px;
+                    padding:10px
+                }
+                .theme-options{
+                    display:flex;gap:10px;
+                    margin-top:20px
+                }
+                .theme-choice{
+                    padding:12px 18px;
+                    border:1px solid var(--line);
+                    border-radius:9px;
+                    background:var(--surface);
+                    color:var(--text)
+                }
+                .theme-choice.selected{
+                    border-color:var(--purple);
+                   
+                }
+                .danger-btn{
+                    margin-top:15px;
+                    border:0;
+                    border-radius:8px;
+                    padding:10px 13px;
+                    background:#ffe8eb;
+                    color:#d52d4b;
+                    font-weight:700
+                }
+                .modal-backdrop{
+                    position:fixed;
+                    inset:0;
+                    background:#160d36a8;
+                    display:none;
+                    align-items:center;
+                    justify-content:center;
+                    padding:18px;
+                    z-index:30
+                }
+                .modal-backdrop.open{
+                    display:flex
+                }
+                .modal{
+                    width:100%;
+                    max-width:480px;
+                    background:var(--surface);
+                    border-radius:15px;
+                    padding:23px;
+                    box-shadow:0 20px 60px #0004
+                }
+                .modal-head{
+                    display:flex;
+                    justify-content:space-between;
+                    align-items:flex-start;
+                    margin-bottom:18px
+                }
+                .modal-head h2{
+                    font:800 20px Manrope;
+                    margin:0
+                }
+                .close-btn{
+                    border:0;
+                    background:var(--surface2);
+                    color:var(--muted);
+                    border-radius:8px;
+                    width:30px;
+                    height:30px;
+                    font-size:20px
+                }
+                .modal form{
+                    display:grid;gap:13px
+                }
+                .form-row{
+                    display:grid;
+                    grid-template-columns:1fr 1fr;
+                    gap:12px
+                }
+                .modal-actions{
+                    display:flex;
+                    justify-content:flex-end;
+                    gap:9px;margin-top:6px
+                }
+                .secondary-btn{
+                    border:1px
+                     solid var(--line);
+                     background:var(--surface2);
+                     color:var(--text);
+                     border-radius:8px;
+                     padding:10px 15px
+                    }
+                    .toast{
+                        position:fixed;
+                        right:22px;
+                        bottom:22px;
+                        background:#21164a;
+                        color:#fff;
+                        padding:12px 18px;
+                        border-radius:9px;
+                        font-size:12px;
+                        opacity:0;
+                        transform:translateY(8px);
+                        transition:.2s;
+                        pointer-events:none;
+                        z-index:50
+                    }
+                    .toast.show{
+                        opacity:1;
+                        transform:none
+                    }
+                    footer{
+                        display:flex;
+                        align-items:center;
+                        gap:10px;
+                        margin:18px -28px 0;
+                        padding:15px 27px;
+                        background:#eeedff;
+                        font-size:11px;
+                        font-weight:700
+                    }
+                    footer span{
+                        color:#10a66f;
+                        font-size:17px
+                    }
+                    footer button{
+                        margin-left:auto;
+                        border:0;
+                        background:none;
+                        color:#6128de;
+                        font-weight:800
+                    }

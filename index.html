@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>TaskFlow Smart Task Management</title>
+  <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="task.css">
+    <link rel="stylesheet" href="complete.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <button class="sidebar-toggle" id="sidebarToggle" type="button" aria-label="Collapse sidebar" title="Collapse sidebar">‹</button>
+    <a class="brand" href="#" data-page="dashboard">
+      <span class="brand-mark">✓</span>
+      <span><b>TaskFlow</b>
+      </span>
+    </a>
+    <nav class="nav">
+
+      <a class="nav-link active" href="#dashboard" data-page="dashboard"><span>⌂</span>Dashboard</a>
+      <a class="nav-link" href="#tasks" data-page="tasks"><span>☑</span>My Tasks
+         <b id="navTaskCount">0</b>
+        </a>
+
+      <a class="nav-link" href="#kanban" data-page="kanban"><span>▤</span>Kanban Board</a> 
+      <a class="nav-link" href="#calendar" data-page="calendar"><span>▦</span>Calendar</a>
+      <a class="nav-link" href="#settings" data-page="settings"><span>⚙</span>Settings</a>
+    </nav>
+
+    <div class="side-art"></div>
+    <div class="profile-mini" id="sideProfile" role="button" tabindex="0" aria-label="Open profile settings"><div class="avatar" id="sideAvatar">P</div>
+    <div><strong id="sideName">Prince Kumar</strong><small>Personal workspace</small></div>
+    <span class="more">•••</span></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="mobile-menu" id="mobileMenu">☰</button>
+      <label class="global-search">⌕ <input id="globalSearch" type="search" placeholder="Search tasks...">
+      </label>
+      
+      <div class="top-actions"><span class="today-label" id="todayLabel"></span>
+        <button class="icon-btn" id="themeQuick" title="Toggle theme">☼</button>
+        <button class="top-avatar" id="topAvatar" type="button" title="Open profile" aria-label="Open profile">P</button>
+        <strong id="topName">prince kumar</strong>
+      </div>
+    </header>
+
+    <section class="page active" id="page-dashboard">
+      <div class="welcome-row">
+        <div><h1>Welcome Back..! <span id="welcomeName">Prince Kumar</span>
+      </div>
+
+      <div class="dashboard-top">
+        <div class="stats-grid">
+          <article class="stat-card blue">
+            <span class="stat-icon">☷</span>
+            <div><small>Total Tasks</small>
+              <strong id="totalStat">0</strong>
+            </div>
+          </article>
+
+          <article class="stat-card green">
+            <span class="stat-icon">✓</span>
+            <div><small>Completed</small>
+              <strong id="completedStat">0</strong>
+            </div>
+          </article>
+
+          <article class="stat-card orange"><span class="stat-icon">◷</span><div>
+            <small>Pending</small>
+            <strong id="pendingStat">0</strong>
+          </div>
+        </article>
+          <article class="stat-card pink"><span class="stat-icon">!</span><div>
+            <small>Overdue</small>
+            <strong id="overdueStat">0</strong>
+          </div>
+        </article>
+        </div>
+
+        <article class="panel completion-panel">
+          <h2>Task Completion</h2>
+          <div class="completion-content">
+            <div class="donut" id="donut"><div>
+              <strong id="completionPercent">0%</strong>
+            </div>
+          </div>
+          <p>
+            <b id="legendCompleted">0</b> of <b id="totalStatMirror">0</b> tasks<br>completed</p>
+          </div>
+          <small id="completionMessage" class="muted">Your progress will appear here.</small>
+          </article>
+      </div>
+
+      <div class="dashboard-middle">
+        <article class="panel add-panel">
+          <div class="panel-title"> Add New Task</div>
+          <form id="quickTaskForm">
+            <input id="quickTaskName" type="text" placeholder="Enter task title..." maxlength="90" required>
+            <textarea id="quickTaskDescription" rows="2" placeholder="Enter task description...">
+               </textarea>
+            <div class="quick-fields"><input id="quickTaskDue" type="date" required>
+              <select id="quickTaskPriority">
+                <option>High</option>
+                <option selected>Medium</option>
+              <option>Low</option>
+            </select>
+          </div>
+            <button class="primary-btn" type="submit"> Add Task</button>
+          </form>
+        </article>
+        <article class="panel recent-panel">
+          <div class="panel-title"> Recent Tasks <button class="title-link" data-go="tasks">View All →</button>
+          </div>
+          <div id="recentTasks" class="recent-list"></div>
+        </article>
+      </div>
+
+      <div class="dashboard-bottom">
+        <article class="panel kanban-preview">
+          <div class="panel-title"> Kanban Board <button class="title-link" data-go="kanban">Open Board →</button></div>
+
+          <div class="kanban-board">
+            <div class="kanban-column">
+              <div class="column-title todo-title">To Do <b id="todoCount">0</b></div>
+              <div class="kanban-cards" id="todoCards"></div>
+
+              <button class="column-add" data-quick-status="todo">＋ Add Task</button>
+            </div>
+            <div class="kanban-column"><div class="column-title doing-title">In Progress <b id="doingCount">0</b>
+            </div>
+            <div class="kanban-cards" id="doingCards"></div>
+            <button class="column-add" data-quick-status="doing">＋ Add Task</button>
+          </div>
+          <div class="kanban-column">
+            <div class="column-title done-title">Completed <b id="doneCount">0</b>
+          </div>
+          <div class="kanban-cards" id="doneCards">
+
+          </div>
+            <button class="column-add" data-quick-status="done">＋ Add Task</button>
+            <div class="html">
+            </div>
+          </div>
+          </div>
+        </article>
+
+        <article class="panel calendar-preview" id="calendarPreview" role="group" tabindex="0" aria-label="Calendar preview. Press Enter or Space to open full calendar.">
+          <div class="panel-title"> Calendar <button class="title-link" data-go="calendar">Open →</button>
+          </div>
+          <div class="calendar-header"><button class="icon-btn" id="prevMonth">‹</button>
+            <h2 id="monthTitle">
+              </h2>
+
+            <button class="icon-btn" id="nextMonth">›</button>
+            <button class="text-btn" id="todayMonth">Today</button>
+          </div>
+          <div class="calendar-grid" id="calendarGrid">
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="page" id="page-tasks">
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow">YOUR WORKSPACE</p>
+            <h1>My Tasks</h1>
+        <p class="muted">Organize your work, one task at a time.</p>
+      </div>
+      <button class="primary-btn" id="addTaskBtn">＋ Add New Task</button>
+    </div>
+      <div class="toolbar">
+        <label class="search-box">⌕ <input id="searchInput" type="search" placeholder="Search tasks...">
+        </label>
+        <select id="statusFilter">
+          <option value="all">All status</option>
+          <option value="pending">Pending</option>
+          <option value="completed">Completed</option>
+          <option value="overdue">Overdue</option>
+        </select>
+          <select id="priorityFilter">
+            <option value="all">All priorities</option>
+            <option value="High">High priority</option>
+            <option value="Medium">Medium priority</option>
+            <option value="Low">Low priority</option>
+          </select>
+            <select id="sortFilter">
+              <option value="newest">Newest first</option>
+              <option value="oldest">Oldest first</option>
+              <option value="due">Due date</option>
+            </select>
+          </div>
+      <div class="task-table panel">
+        <div class="table-head">
+          <span>Task name</span><span>Due date</span>
+          <span>Priority</span>
+          <span>Status</span>
+          <span>Actions</span>
+        </div>
+        <div id="allTasks">
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="page-kanban">
+      <div class="page-heading"><div>
+        <p class="eyebrow">WORKFLOW</p>
+        <h1>Kanban Board</h1>
+        <p class="muted">Move tasks through each stage of your workflow.</p>
+      </div>
+      <button class="primary-btn" id="kanbanAdd">＋ Add Task</button>
+    </div>
+      <div class="kanban-board full-board">
+        <div class="kanban-column">
+          <div class="column-title todo-title">To Do <b id="todoCountFull">0</b>
+          </div>
+          <div class="kanban-cards" id="todoCardsFull">
+          </div>
+        </div>
+        <div class="kanban-column"><div class="column-title doing-title">In Progress <b id="doingCountFull">0</b>
+        </div>
+        <div class="kanban-cards" id="doingCardsFull">
+
+        </div>
+      </div>
+      <div class="kanban-column">
+        <div class="column-title done-title">Completed <b id="doneCountFull">0</b>
+        </div>
+        <div class="kanban-cards" id="doneCardsFull"></div>
+      </div>
+    </div>
+    </section>
+
+    <section class="page" id="page-calendar">
+      <div class="page-heading"><div>
+        <p class="eyebrow">SCHEDULE</p>
+        <h1>Calendar View</h1>
+        <p class="muted">Keep an eye on your upcoming deadlines.</p></div>
+        <button class="primary-btn" id="calendarAdd">＋ Add Task</button>
+      </div>
+      <article class="panel calendar-panel">
+        <div class="calendar-header">
+          <button class="icon-btn" id="prevMonthFull">‹</button>
+          <h2 id="monthTitleFull"></h2>
+          <button class="icon-btn" id="nextMonthFull">›</button>
+          <button class="text-btn" id="todayMonthFull">Today</button>
+        </div>
+        <div class="calendar-grid" id="calendarGridFull"></div>
+      </article>
+          <article class="panel calendar-agenda">
+            <h2>Upcoming tasks</h2>
+            <div id="calendarAgenda"></div>
+          </article>
+    </section>
+
+    <section class="page" id="page-settings">
+      <div class="page-heading"><div><p class="eyebrow">PREFERENCES</p>
+        <h1>Settings</h1>
+        <p class="muted">Personalize your TaskFlow workspace.</p>
+      </div>
+    </div>
+
+      <div class="settings-layout">
+        <article class="panel settings-panel">
+        <h2>Profile information</h2>
+        <p class="muted">Update the name shown in your workspace.</p>
+        <form id="profileForm">
+          <label class="field-label">Full name<input id="profileName" type="text" maxlength="40" required>
+          </label>
+          <label class="field-label">Email address<input id="profileEmail" type="email" placeholder="you@example.com">
+          </label>
+          <button class="primary-btn" type="submit">Save profile</button>
+        </form>
+      </article>
+          <article class="panel settings-panel"><h2>Appearance</h2><p class="muted">Choose your preferred theme.</p>
+            <div class="theme-options">
+              <button class="theme-choice" data-theme="light">☀ Light</button>
+              <button class="theme-choice" data-theme="dark">☾ Dark</button>
+             </div>
+             </article>
+              <article class="panel settings-panel">
+                <h2>Data management</h2>
+                <p class="muted">Tasks are saved in this browser using Local Storage.</p>
+                <button class="danger-btn" id="clearTasks">Delete all tasks</button>
+              </article>
+            </div>
+    </section>
+    <footer>Your tasks are saved in Local Storage <span>✓</span>
+      <button data-go="settings">⚙ Settings</button></footer>
+  </main>
+</div>
+
+<div class="modal-backdrop" id="taskModal" aria-hidden="true">
+  <div class="modal"><div class="modal-head"><div>
+    <p class="eyebrow">TASK DETAILS</p>
+    <h2 id="modalTitle">Create a task</h2></div>
+    <button class="close-btn" id="closeModal">×</button>
+  </div>
+    <form id="taskForm"><input type="hidden" id="taskId">
+      <label class="field-label">Task name *<input id="taskName" type="text" placeholder="e.g. Finish project report" maxlength="90" required>
+      </label>
+
+      <label class="field-label">Description<textarea id="taskDescription" rows="3" placeholder="Add task details..."></textarea></label>
+
+      <div class="form-row"><label class="field-label">Due date<input id="taskDue" type="date" required>
+      </label>
+        <label class="field-label">Priority<select id="taskPriority"><option>High</option>
+          <option selected>Medium</option><option>Low</option>
+        </select>
+      </label>
+    </div>
+          <label class="field-label">Workflow status<select id="taskStatus">
+            <option value="todo">To Do</option>
+            <option value="doing">In Progress</option>
+            <option value="done">Completed</option>
+                </select>
+                </label>
+            <div class="modal-actions">
+              <button type="button" class="secondary-btn" id="cancelModal">Cancel</button>
+              <button type="submit" class="primary-btn">Save task</button>
+            </div>
+          </form>
+        </div>
+      </div>
+<div class="toast" id="toast"></div>
+<script src="script.js"></script>
+
+</body>
+</html>

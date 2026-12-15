@@ -1,0 +1,302 @@
+
+      body.dark{
+    --bg:#171629;
+    --surface:#24233b;
+    --surface2:#2b2946;
+    --text:#f5f3ff;
+    --muted:#b0accb;
+    --line:#3b385a;
+    --shadow:0 4px 13px #0003
+}
+body.dark .topbar,body.dark footer{
+    background:#211e3b
+}
+body.dark #themeQuick{
+    color:#fff;
+}
+body.dark .stat-card{
+    filter:brightness(.75)
+}
+body.dark .kanban-column{
+    background:#292741;
+}
+    body.dark .side-art{
+        opacity:.85
+    }
+    .app-shell.sidebar-collapsed .sidebar{
+        width:86px
+    }
+    .app-shell.sidebar-collapsed .main{
+        margin-left:96px
+    }
+    .app-shell.sidebar-collapsed .brand{
+        margin-left:3px;
+        margin-right:3px
+    }
+    .app-shell.sidebar-collapsed .brand b,
+    .app-shell.sidebar-collapsed .nav-link{
+        font-size:0
+    }
+    .app-shell.sidebar-collapsed .nav-link{
+        justify-content:center;
+        padding:0;
+        height:48px
+    }
+    .app-shell.sidebar-collapsed .nav-link span{
+        font-size:27px
+    }
+    .app-shell.sidebar-collapsed .nav-link b,
+    .app-shell.sidebar-collapsed .profile-mini>div:not(.avatar),
+    .app-shell.sidebar-collapsed .more,
+    .app-shell.sidebar-collapsed .brand>b,
+    .app-shell.sidebar-collapsed .brand span:last-child{
+        display:none
+    }
+    .app-shell.sidebar-collapsed .profile-mini{
+        justify-content:center;
+        padding-left:0;
+        padding-right:0
+    }
+    .app-shell.sidebar-collapsed .sidebar-toggle{
+        transform:rotate(180deg)
+    }
+@media(max-width:1200px){
+    .sidebar{
+        width:235px
+    }
+    .main{
+        margin-left:235px
+    }
+    .dashboard-top{
+        grid-template-columns:1fr
+    }
+    .completion-panel{
+        display:flex;
+        align-items:center;
+        justify-content:space-between
+    }
+    .completion-panel h2{
+        margin:0
+    }
+    .completion-panel>small{
+        display:none
+    }
+    .stats-grid{
+        min-width:0
+    }
+    .stat-card{
+        gap:8px;
+        padding:12px
+    }
+    .stat-card .stat-icon{
+        width:45px;
+        height:45px
+    }
+    .dashboard-middle{
+        grid-template-columns:1fr 1.2fr
+    }
+}
+     @media(max-width:850px){
+    .sidebar-toggle{
+        display:none
+    }
+    .app-shell.sidebar-collapsed .sidebar{
+        width:250px
+    }
+    .app-shell.sidebar-collapsed .main{
+        margin-left:0
+    }
+    .app-shell.sidebar-collapsed .brand b,
+    .app-shell.sidebar-collapsed .nav-link,
+    .app-shell.sidebar-collapsed .profile-mini>div:not(.avatar),
+    .app-shell.sidebar-collapsed .more,
+    .app-shell.sidebar-collapsed .brand span:last-child{
+        display:block
+    }
+    .app-shell.sidebar-collapsed .nav-link{
+        justify-content:flex-start;
+        padding:0 11px;
+        height:40px;
+        font-size:18px
+    }
+    .app-shell.sidebar-collapsed .nav-link span{
+        font-size:27px
+    }
+    .app-shell.sidebar-collapsed .brand{
+        margin:0 12px 40px
+    }
+    .app-shell.sidebar-collapsed .profile-mini{
+        justify-content:flex-start;
+        padding:12px 5px 0
+    }
+    .sidebar{
+        width:250px;
+        transform:translateX(-100%);
+        transition:.25s
+    }
+    .sidebar.open{
+        transform:translateX(0);
+        box-shadow:10px 0 30px #0004
+    }
+    .main{
+        margin-left:0;
+        padding:0 16px
+    }
+    .topbar{
+        margin:0 -16px 20px;
+        padding:0 16px
+    }
+    .mobile-menu{
+        display:block;
+        width:40px;
+        height:40px;
+        border:1px solid #ffffff70;
+        border-radius:9px;
+        background:hwb(28 18% 47% / 0.125);
+        color:#ffff;
+        font-size:22px
+    }
+    .global-search{
+        width:48%
+    }
+    .dashboard-middle,.dashboard-bottom{
+        grid-template-columns:1fr
+    }
+    .side-art{
+        display:none
+    }
+    .profile-mini{
+        margin-top:auto;
+    }
+    .stats-grid{
+        grid-template-columns:repeat(2,1fr)
+    }
+    .dashboard-top{
+        grid-template-columns:1fr
+    }
+    .completion-panel{
+        display:block
+    }
+    .completion-panel h2{
+        margin-bottom:12px
+    }.completion-panel>small{
+        display:block
+    }
+    .page-heading{
+        gap:10px
+    }
+    .table-head{
+        display:none
+    }
+    .task-row{
+        grid-template-columns:1fr auto
+    }
+    .task-row>*:nth-child(2),
+    .task-row>*:nth-child(3),
+    .task-row>*:nth-child(4){
+        grid-column:1
+    }
+    .task-row .actions{
+        grid-column:2;
+        grid-row:1/5
+    }
+    .full-board{
+        grid-template-columns:1fr
+    }
+    .settings-layout{
+        grid-template-columns:1fr
+    }
+}
+@media(max-width:520px){
+    .main{
+        padding:0 10px
+    }
+    .topbar{
+        margin:0 -10px 17px;
+        padding:0 10px
+    }
+    .global-search{
+    width:52%;
+    height:40px;
+    font-size:20px;
+    padding:0 11px
+    }
+     .global-search input{
+       font-size:11px
+    }
+     .today-label,.top-actions>strong{
+     display:none
+    }
+     .top-actions{
+    gap:7px
+    }
+     .top-avatar{
+     width:32px;
+     height:32px
+    }
+     .welcome-row h1{
+     font-size:20px
+    }
+     .stats-grid{
+      gap:7px
+    }
+     .stat-card{
+      min-height:85px;
+      padding:9px
+    }
+      .stat-card .stat-icon{
+       width:37px;
+       height:37px;
+       font-size:20px
+    }
+     .stat-card small{
+     font-size:10px
+    }
+     .stat-card strong{
+     font-size:22px
+    }
+     .dashboard-middle{
+     gap:12px
+   }
+    .recent-item{
+    grid-template-columns:18px 1fr auto 26px 26px;
+    gap:6px
+    }
+      .recent-item .task-date{
+       display:none}
+       .recent-item .priority{
+        font-size:9px;
+        padding:4px 6px
+    }
+       .kanban-preview .kanban-board{
+        grid-template-columns:1fr
+    }
+       .kanban-column{
+        min-height:0
+    }
+      .calendar-grid{
+        gap:1px
+    }
+      .calendar-cell{
+        min-height:28px
+    }
+       .page-heading h1{
+        font-size:22px
+    }
+       .page-heading .primary-btn{
+        font-size:10px;
+        padding:10px
+    }
+      .toolbar select{
+        flex:1
+    }
+       .form-row{
+        grid-template-columns:1fr
+    }
+       footer{
+        margin-left:-10px;
+        margin-right:-10px;
+        padding:13px 10px;
+        font-size:9px;
+    }
+}
